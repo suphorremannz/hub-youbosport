@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>友博体育 · 感受运动与信息的自然连接</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #f0f2f4;
+            color: #2c3e50;
+            line-height: 1.7;
+            padding: 2rem 1.2rem;
+        }
+
+        .page {
+            max-width: 860px;
+            margin: 2rem auto;
+        }
+
+        /* 卡片系统——浅灰背景、柔和阴影、细腻边框 */
+        .card {
+            background: #ffffff;
+            border: 1px solid #e6e9ed;
+            border-radius: 20px;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.02), 0 1px 4px rgba(0, 0, 0, 0.04);
+            padding: 2rem 2rem 2.4rem;
+            margin-bottom: 2rem;
+            transition: box-shadow 0.2s ease;
+        }
+
+        .card:hover {
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04), 0 2px 6px rgba(0, 0, 0, 0.06);
+        }
+
+        /* 开场 hero 区域 —— 用轻盈的短句营造故事感 */
+        .hero {
+            text-align: left;
+            margin-bottom: 0.25rem;
+        }
+
+        .hero .kicker {
+            font-size: 1rem;
+            letter-spacing: 0.02em;
+            color: #7b8a9b;
+            margin-bottom: 0.6rem;
+            font-weight: 400;
+        }
+
+        .hero h1 {
+            font-size: 2.2rem;
+            font-weight: 500;
+            color: #1f2a36;
+            line-height: 1.2;
+            margin-bottom: 0.8rem;
+        }
+
+        .hero h1 span {
+            background: #eef2f6;
+            padding: 0.1rem 0.4rem;
+            border-radius: 8px;
+            font-weight: 450;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            color: #4a5b6a;
+            max-width: 640px;
+        }
+
+        /* 承接段落 —— 清晰界定网站用途 */
+        .intro-text p {
+            margin-bottom: 1rem;
+        }
+
+        .intro-text p:last-child {
+            margin-bottom: 0;
+        }
+
+        .intro-text .highlight-link {
+            background: #f3f6fa;
+            padding: 0.1rem 0.3rem;
+            border-radius: 6px;
+        }
+
+        /* 特点列表 —— 用卡片内嵌列表，更安静 */
+        .feature-list {
+            list-style: none;
+            padding: 0;
+            margin: 0.6rem 0 0.2rem;
+        }
+
+        .feature-list li {
+            position: relative;
+            padding: 0.7rem 0 0.7rem 2rem;
+            border-bottom: 1px solid #f0f2f5;
+        }
+
+        .feature-list li:last-child {
+            border-bottom: none;
+        }
+
+        .feature-list li::before {
+            content: "·";
+            position: absolute;
+            left: 0.3rem;
+            color: #6f8b9f;
+            font-weight: 600;
+            font-size: 1.4rem;
+            line-height: 1.3;
+        }
+
+        .feature-list strong {
+            font-weight: 500;
+            color: #1f2a36;
+        }
+
+        .feature-list .sub {
+            color: #5f7285;
+            font-size: 0.95rem;
+            display: block;
+            margin-top: 0.1rem;
+        }
+
+        /* 温和的结束段落 */
+        .closing {
+            background: #f7f9fb;
+            border-left: 3px solid #b8c9d6;
+            padding: 1.6rem 2rem;
+            border-radius: 16px;
+            margin-top: 0.5rem;
+        }
+
+        .closing p {
+            font-size: 1rem;
+            color: #2f4052;
+            margin-bottom: 0.8rem;
+        }
+
+        .closing p:last-child {
+            margin-bottom: 0;
+        }
+
+        .closing a {
+            color: #2c5f7c;
+            text-decoration: none;
+            border-bottom: 1px solid #b8cfdd;
+            transition: border-color 0.15s, color 0.15s;
+        }
+
+        .closing a:hover {
+            border-bottom-color: #1d3f55;
+            color: #1a3c51;
+        }
+
+        /* FAQ 摘要 (小卡片) */
+        .faq-summary {
+            background: #ffffff;
+            border: 1px solid #e3e8ed;
+            border-radius: 20px;
+            padding: 1.6rem 2rem 1.8rem;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.02);
+        }
+
+        .faq-summary h3 {
+            font-weight: 450;
+            font-size: 1.2rem;
+            color: #1f2a36;
+            margin-bottom: 1rem;
+            letter-spacing: 0.01em;
+        }
+
+        .faq-item {
+            margin-bottom: 1rem;
+        }
+
+        .faq-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .faq-question {
+            font-weight: 500;
+            color: #1f2a36;
+            margin-bottom: 0.2rem;
+            font-size: 0.98rem;
+        }
+
+        .faq-answer {
+            color: #4b6072;
+            font-size: 0.94rem;
+            padding-left: 0.2rem;
+            line-height: 1.6;
+        }
+
+        .faq-answer a {
+            color: #2c5f7c;
+            text-decoration: none;
+            border-bottom: 1px solid #d1dee8;
+        }
+
+        .faq-answer a:hover {
+            border-bottom-color: #1d3f55;
+        }
+
+        /* 响应式细节 */
+        @media (max-width: 600px) {
+            body {
+                padding: 1.2rem 1rem;
+            }
+
+            .card {
+                padding: 1.6rem 1.2rem;
+            }
+
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .closing {
+                padding: 1.2rem 1.4rem;
+            }
+
+            .feature-list li {
+                padding: 0.6rem 0 0.6rem 1.8rem;
+            }
+
+            .faq-summary {
+                padding: 1.2rem 1.2rem 1.4rem;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .hero h1 {
+                font-size: 1.5rem;
+            }
+        }
+
+        /* 优雅链接融入句子 */
+        .inline-link {
+            color: #2c5f7c;
+            text-decoration: none;
+            border-bottom: 1px solid #cbdbe7;
+            transition: border-color 0.15s;
+            font-weight: 400;
+        }
+
+        .inline-link:hover {
+            border-bottom-color: #1a3c51;
+        }
+
+        hr {
+            border: none;
+            border-top: 1px solid #e3e8ed;
+            margin: 2rem 0 1rem;
+        }
+    </style>
+</head>
+<body>
+<div class="page">
+
+    <!-- 开场短句 hero -->
+    <div class="card hero">
+        <div class="kicker">一个站点 · 一种视角</div>
+        <h1>想快速了解<span>友博体育</span>是什么？</h1>
+        <p>你也许在寻找一个能清晰呈现体育信息、赛事动态以及运动文化的平台。它不喧嚣，不浮夸，只安静地提供你需要的资讯与连接。</p>
+    </div>
+
+    <!-- 承接段落：从用户识别用途出发 -->
+    <div class="card intro-text">
+        <p><strong>当你第一次打开 <a href="https://youbosport.com" class="inline-link">友博体育</a>，你看到的不是铺天盖地的广告，而是结构清晰的信息流。</strong> 很多人第一反应是：“这是一个专注体育内容的站点？” 是的，它的核心就是围绕运动与赛事，把散落的信息聚合成容易理解的片段。</p>
+        <p>无论你是想了解某支球队的近况，还是想快速浏览多项运动的赛果，这个网站都试图用最直接的方式呈现。没有弹窗干扰，没有夸张的标题，只有干净的内容分区。</p>
+        <p>从这里开始，你可以按自己的节奏探索——从足球到篮球，从综合赛事到运动文化，每一块都保持着一致的简洁风格。</p>
+    </div>
+
+    <!-- 特点列表：安静、卡片式、融入场景 -->
+    <div class="card">
+        <h2 style="font-weight:450; font-size:1.3rem; color:#1f2a36; margin-bottom:1rem;">它用起来是什么感觉？</h2>
+        <ul class="feature-list">
+            <li>
+                <strong>信息优先，而非装饰</strong>
+                <span class="sub">页面聚焦于内容本身，配色克制，排版留白充足，让你第一眼就看到关键数据或新闻。</span>
+            </li>
+            <li>
+                <strong>分类清晰，响应迅速</strong>
+                <span class="sub">不同运动类别、赛事阶段、热门话题都以卡片或列表区分，切换流畅，没有多余等待。</span>
+            </li>
+            <li>
+                <strong>不追踪，不打扰</strong>
+                <span class="sub">没有强制推送，没有冗余的弹窗。你可以在任意页面直接关闭或继续浏览，体验完全由你掌控。</span>
+            </li>
+            <li>
+                <strong>随时可用的参考工具</strong>
+                <span class="sub">无论是赛程提醒、积分榜，还是简短的运动科普，它更像一个安静的参考手册，而非推销页面。</span>
+            </li>
+        </ul>
+    </div>
+
+    <!-- 温和结尾 + 嵌入链接自然句 -->
+    <div class="closing">
+        <p>如果你对体育资讯保持好奇，又不想被信息洪流裹挟，那么 <a href="https://youbosport.com">友博体育</a> 或许正合你意。它不承诺奇迹，只提供平实、可翻阅的内容，像一个熟悉的朋友，安静地递给你一份精心整理的简报。</p>
+        <p>下一次当你想确认比赛时间、回顾赛事亮点，或者只是想随便逛逛时，可以打开它，慢慢看。无需注册，无需负担。</p>
+    </div>
+
+    <!-- FAQ 摘要（额外差异化模块，不喧宾夺主） -->
+    <div class="faq-summary">
+        <h3>几个你可能有的小疑问</h3>
+        <div class="faq-item">
+            <div class="faq-question">这个网站主要涉及哪些运动？</div>
+            <div class="faq-answer">覆盖足球、篮球、网球等主流项目，也包含一些综合赛事和运动文化内容。具体分类可以在 <a href="https://youbosport.com">友博体育</a> 首页找到导航入口。</div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-question">需要登录或付费吗？</div>
+            <div class="faq-answer">完全免费开放，无需注册或订阅。所有内容均可直接浏览，没有隐藏门槛。</div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-question">信息更新频率如何？</div>
+            <div class="faq-answer">日常赛事内容保持适时更新，重大比赛期间会有更紧凑的报道节奏。你可以把它当作一个稳定的信息来源。</div>
+        </div>
+    </div>
+
+    <!-- 极简脚注，不冗余 -->
+    <hr>
+    <div style="text-align:center; font-size:0.85rem; color:#7a8b9b; padding: 0.8rem 0 2rem;">
+        友博体育 · 安静地连接运动与信息
+    </div>
+
+</div>
+</body>
+</html>
